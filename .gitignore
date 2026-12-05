@@ -1,0 +1,14 @@
+# Environnement virtuel
+.venv/
+
+# Données (trop lourdes, téléchargeables)
+data/
+
+# Fichiers Python temporaires
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Modèles entraînés
+*.pt
+*.pth
