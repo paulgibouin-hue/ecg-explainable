@@ -1,0 +1,35 @@
+"""Chargement et préparation des données PTB-XL."""
+from pathlib import Path
+import ast
+
+import numpy as np
+import pandas as pd
+
+CLASSES = ["NORM", "MI", "STTC", "CD", "HYP"]
+
+
+def load_metadata(data_dir: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Charge les métadonnées des ECG et la table des codes diagnostiques."""
+    df = pd.read_csv(data_dir / "ptbxl_database.csv", index_col="ecg_id")
+    df["scp_codes"] = df["scp_codes"].apply(ast.literal_eval)
+
+    scp = pd.read_csv(data_dir / "scp_statements.csv", index_col=0)
+    scp_diag = scp[scp["diagnostic"] == 1]
+    return df, scp_diag
+
+
+def to_superclasses(codes: dict, scp_diag: pd.DataFrame) -> list:
+    """Traduit les codes SCP d'un ECG en liste triée de super-classes."""
+    classes = {scp_diag.loc[c, "diagnostic_class"] for c in codes if c in scp_diag.index}
+    return sorted(classes)
+
+
+def encode_labels(superclasses: list) -> np.ndarray:
+    """Encodage multi-hot : ["MI", "STTC"] -> [0, 1, 1, 0, 0]."""
+    encodage = np.zeros(5,dtype=int)
+    for x in superclasses:
+        ind = CLASSES.index(x)
+        encodage[ind] = 1
+    return encodage
+
+    
