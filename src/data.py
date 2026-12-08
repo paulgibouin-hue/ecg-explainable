@@ -37,11 +37,11 @@ def encode_labels(superclasses: list) -> np.ndarray:
 
 def load_signals(df: pd.DataFrame, data_dir: Path) -> np.ndarray:
     """Charge et filtre tous les ECG de df -> tableau (nb_ECG, 1000, 12) en float32."""
-    l_signals = []
+    X = np.empty((len(df), 1000, 12), dtype=np.float32)   # table finale réservée d'avance
     for i, ecg_id in enumerate(df.index):
         if i % 1000 == 0:
             print(f"{i} / {len(df)} ECG chargés")
         path = str(data_dir / df.loc[ecg_id, "filename_lr"])
         signal, _ = wfdb.rdsamp(path)
-        l_signals.append(bandpass_filter(signal).astype(np.float32))
-    return np.array(l_signals)
+        X[i] = bandpass_filter(signal)                     
+    return X
