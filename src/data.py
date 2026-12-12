@@ -45,3 +45,28 @@ def load_signals(df: pd.DataFrame, data_dir: Path) -> np.ndarray:
         signal, _ = wfdb.rdsamp(path)
         X[i] = bandpass_filter(signal)                     
     return X
+
+
+def load_splits(data_dir:Path) -> tuple[np.ndarray,...]:
+    X = np.load(data_dir / "X.npy")
+    y = np.load(data_dir / "y.npy")
+    folds = np.load(data_dir / "folds.npy")
+
+    train = folds <= 8 #applique la comparaison à chaque élément séparément, et renvoie un tableau de booléens de même taille
+    validation = (folds == 9)
+    test = (folds == 10)
+
+    X_train = X[train]
+    y_train = y[train]
+
+    X_test = X[test]
+    y_test = y[test]
+
+    X_validation = X[validation]
+    y_validation = y[validation]
+
+    del X,y
+
+    return X_train, y_train, X_validation, y_validation, X_test, y_test
+
+
