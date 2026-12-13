@@ -8,6 +8,7 @@ arrow==1.4.0
 asttokens==3.0.2
 async-lru==2.4.0
 attrs==26.1.0
+awscli==1.46.3
 babel==2.19.0
 beautifulsoup4==4.15.0
 bleach==6.4.0
@@ -23,6 +24,7 @@ contourpy==1.4.0
 cycler==0.12.1
 debugpy==1.8.22
 defusedxml==0.7.1
+docutils==0.19
 et_xmlfile==2.0.0
 executing==2.3.0
 fastjsonschema==2.22.3
@@ -63,6 +65,7 @@ jupyterlab_server==2.28.1
 jupyterlab_widgets==3.0.17
 kiwisolver==1.5.1
 lark==1.3.1
+llvmlite==0.50.0
 MarkupSafe==3.0.3
 matplotlib==3.11.2
 matplotlib-inline==0.2.2
@@ -77,6 +80,7 @@ nest-asyncio2==1.7.4
 networkx==3.7
 notebook==7.6.6
 notebook_shim==0.2.4
+numba==0.68.1
 numpy==2.5.4
 openpyxl==3.1.5
 packaging==26.4
@@ -91,6 +95,7 @@ prompt_toolkit==3.0.53
 propcache==0.5.4
 psutil==7.2.2
 pure_eval==0.2.4
+pyasn1==0.6.5
 pycparser==3.12
 Pygments==2.21.0
 pyparsing==3.3.3
@@ -105,6 +110,7 @@ rfc3339-validator==0.1.4
 rfc3986-validator==0.1.1
 rfc3987-syntax==1.1.0
 rpds-py==2026.9.1
+rsa==4.7.2
 s3transfer==0.19.3
 scikit-learn==1.9.1
 scipy==1.18.1
